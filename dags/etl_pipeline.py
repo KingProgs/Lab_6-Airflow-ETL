@@ -1,12 +1,13 @@
 from airflow.decorators import dag, task
-from datetime import datetime
+import pendulum
 import pandas as pd
+from datetime import timedelta
 
 
 @dag(
     dag_id="etl_pipeline",
-    schedule="@hourly",
-    start_date=datetime(2026, 5, 1),
+    schedule=timedelta(minutes=1),   
+    start_date=pendulum.today("UTC"),  
     catchup=False,
     tags=["etl", "lab6"]
 )
@@ -65,5 +66,4 @@ def simple_etl_pipeline():
     load(transformed_data)
 
 
-# DAG object
 etl_dag = simple_etl_pipeline()
